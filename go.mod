@@ -2,7 +2,7 @@ module github.com/giantswarm/schemadocs
 
 go 1.25.0
 
-toolchain go1.27.4
+toolchain go1.27.5
 
 require (
 	github.com/fatih/color v1.19.0
