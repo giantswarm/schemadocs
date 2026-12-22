@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Support overridden annotations next to `$ref`, such as a different `description` value
+- Resolve the readme path in a loop, as `gosec` reports the recursive slice access (G602).
 
 ### Changed
 

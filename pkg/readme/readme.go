@@ -26,9 +26,9 @@ func New(path, startPlaceholder, endPlaceholder string) (Readme, error) {
 	var err error
 
 	if path == "" {
-		path, err = resolveReadmeFilePathStep([]string{defaultOutputPath1, defaultOutputPath2, defaultOutputPath3})
+		path, err = resolveReadmeFilePath([]string{defaultOutputPath1, defaultOutputPath2, defaultOutputPath3})
 	} else {
-		path, err = resolveReadmeFilePathStep([]string{path})
+		path, err = resolveReadmeFilePath([]string{path})
 	}
 
 	if err != nil {
@@ -63,17 +63,18 @@ func (r *Readme) Path() string {
 	return r.path
 }
 
-func resolveReadmeFilePathStep(paths []string) (string, error) {
-	if len(paths) == 0 {
-		return "", fmt.Errorf("valid output file path is not specified: %w", pkgerror.ErrInvalidOutputFilePath)
-	}
-	if paths[0] != "" {
-		_, err := os.Stat(paths[0]) // nolint: gosec
+func resolveReadmeFilePath(paths []string) (string, error) {
+	for i, path := range paths {
+		if path == "" {
+			continue
+		}
+		_, err := os.Stat(path)
 		if err == nil {
-			return paths[0], nil // nolint: gosec
-		} else if len(paths) == 1 {
+			return path, nil
+		}
+		if i == len(paths)-1 {
 			return "", fmt.Errorf("failed to stat file: %w", err)
 		}
 	}
-	return resolveReadmeFilePathStep(paths[1:])
+	return "", fmt.Errorf("valid output file path is not specified: %w", pkgerror.ErrInvalidOutputFilePath)
 }
